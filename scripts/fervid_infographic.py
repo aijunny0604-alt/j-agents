@@ -161,7 +161,7 @@ def draw_steps(spec):
     items = spec["items"]; numbered = spec.get("numbered", True); notes = spec.get("notes", [])
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     fdesc = font(F_R, 27); maxw = W - 120 - 170 - 40
-    hs = [max(120, 70 + 38*len(wrap(tmp, it.get("desc", ""), fdesc, maxw))) for it in items]
+    hs = [max(120, 90 + 38*len(wrap(tmp, it.get("desc", ""), fdesc, maxw))) for it in items]
     H = 260 + sum(hs) + 20*len(items) + 66*len(notes) + 110
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     y = header(d, spec) + 30
