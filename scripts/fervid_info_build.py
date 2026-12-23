@@ -31,11 +31,24 @@ missing = [b[3] for b in imgs if not os.path.exists(b[3])]
 if missing:
     sys.exit("원본 사진 없음:\n" + "\n".join(missing))
 
-# 1) 승인 로고 합성 → _upload
+# 0) 무브모터스 자료 차단 (2026-12-23: '차량 작업 사진' 폴더가 무브모터스 자료로 확정됨)
+BANNED = ["차량 작업 사진", "블로그 업로드 사진", "무브", "move_am", "movemotors"]
+def _norm(p): return p.replace("\\", "/").lower()
+ban_hit = [b[3] for b in imgs + [("img", 0, "", C.THUMB["photo"])] if any(k.lower() in _norm(b[3]) for k in BANNED)]
+if ban_hit:
+    sys.exit("무브모터스 자료 폴더 사진이 들어 있어 빌드를 중단합니다:\n" + "\n".join(ban_hit))
+
+# 1) 승인 로고 합성 → _upload  (팀퍼비드 블로그에서 받은 _blogsrc 사진은 이미 로고가 있어 그대로 복사)
 os.makedirs(UP, exist_ok=True)
 for f in os.listdir(UP): os.remove(os.path.join(UP, f))
+def _is_blog(p): return "/_blogsrc/" in _norm(p)
+from PIL import Image as _Im
+for b in imgs:
+    if _is_blog(b[3]):
+        _Im.open(b[3]).convert("RGB").save(os.path.join(UP, up(b)), quality=95)
 tj = os.path.join(tempfile.gettempdir(), "fervid_logo_targets_" + os.path.basename(FOLDER) + ".json")
-json.dump([{"path": b[3], "out": os.path.join(UP, up(b))} for b in imgs], open(tj, "w", encoding="utf-8"), ensure_ascii=False)
+json.dump([{"path": b[3], "out": os.path.join(UP, up(b))} for b in imgs if not _is_blog(b[3])],
+          open(tj, "w", encoding="utf-8"), ensure_ascii=False)
 r = subprocess.run([sys.executable, os.path.join(AG, "scripts", "logo_watermark.py"), LOGO, tj],
                    capture_output=True, text=True, encoding="utf-8", errors="replace")
 print(r.stdout[-1500:], r.stderr[-500:])
