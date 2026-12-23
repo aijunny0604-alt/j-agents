@@ -14,6 +14,9 @@ content.py 에 정의할 값
           · 블로그_네이버복사용.txt · 블로그_미리보기.html · 글자수/금지표현 검사 · ZIP(_조사자료 제외)
 """
 import json, os, re, subprocess, sys, zipfile, html, importlib.util, tempfile
+for _st in (sys.stdout, sys.stderr):
+    try: _st.reconfigure(encoding="utf-8", errors="replace")
+    except Exception: pass
 
 if len(sys.argv) < 2:
     sys.exit("사용: python fervid_info_build.py <content.py 경로>")
