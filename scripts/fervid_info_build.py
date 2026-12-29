@@ -4,7 +4,7 @@
 사용: python fervid_info_build.py <content.py 경로>
 
 content.py 에 정의할 값
-  FOLDER   : 출력 폴더 (예: D:\\업무\\팀퍼비드_블로그\\팀퍼비드_정보성_바디킷)
+  FOLDER   : 출력 폴더 (예: D:\\업무\\팀퍼비드_블로그\\정보성16_바디킷 [완료])
   THUMB    : {"car","line1","line2","photo","mosaic":"x0,y0,x1,y1" 또는 "0,0,0,0","extra":[...]}
   TITLE, SUBTITLE, INTRO[문단], OUTRO[문단], TIPS_TITLE, TIPS[항목], CTA[문단], HASHTAGS[태그], ZIP(파일명)
   BODY     : ("h", 소제목) / ("p", 문단) / ("img", 번호, 라벨, 원본 절대경로, 부제목, [문단...])
